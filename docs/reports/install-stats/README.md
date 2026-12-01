@@ -1,6 +1,6 @@
 # pai-orbit install stats
 
-_Updated 2026-11-30 by the `install-stats` workflow. Do not edit by hand._
+_Updated 2026-12-01 by the `install-stats` workflow. Do not edit by hand._
 
 📊 **Dashboard with charts:** https://chetansharmapsi.github.io/pai-orbit-install-test/install-stats/
 
@@ -22,6 +22,7 @@ GitHub doesn't say who cloned, so Cursor installs can't be separated from bots, 
 
 | Date | Clones | Unique machines | CI removed |
 |---|---|---|---|
+| 11-30 | 22 | 11 | 0 |
 | 11-29 | 12 | 7 | 0 |
 | 11-28 | 14 | 9 | 0 |
 | 11-27 | 11 | 6 | 0 |
@@ -35,6 +36,5 @@ GitHub doesn't say who cloned, so Cursor installs can't be separated from bots, 
 | 11-19 | 23 | 12 | 0 |
 | 11-18 | 37 | 18 | 0 |
 | 11-17 | 0 | 0 | 0 |
-| 11-16 | 9 | 5 | 0 |
 
-Typical quiet day: ~6 unique machines (median of the last 14 days). Days well above this suggest real installs.
+Typical quiet day: ~7 unique machines (median of the last 14 days). Days well above this suggest real installs.
