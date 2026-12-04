@@ -13,11 +13,7 @@
       "author": {
         "name": "Pratham Sofware (PSI)"
       },
-      "source": {
-        "source": "archive",
-        "url": "https://github.com/chetansharmapsi/pai-orbit-install-test/releases/download/v1.16.0/pai-orbit-claude-code.zip",
-        "sha256": "c32939febb7352b6583e3bf9e237cfe55f518d4b2996583f3de6b3945a4ad419"
-      },
+      "source": "./plugins/pai-orbit/dist/claude-code/",
       "category": "development",
       "homepage": "https://github.com/the-psi/pai-orbit"
     }
