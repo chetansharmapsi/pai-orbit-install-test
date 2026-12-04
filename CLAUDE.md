@@ -2,7 +2,7 @@
 
 A structured developer methodology harness for Claude Code that enforces disciplined working modes, prevents context loss, and produces local-first documentation at every stage of development.
 
-**Author:** Pratham Software (PSI) | **License:** MIT | **Version:** 1.13.0
+**Author:** Pratham Software (PSI) | **License:** MIT | **Version:** 1.16.0
 
 ---
 
@@ -29,7 +29,7 @@ pai-orbit/                          # repo = marketplace
 │       ├── core/                   # tool-agnostic source of truth
 │       │   ├── plugin.json
 │       │   ├── modes/              # /arch, /build, /catchup, /design, /domain, /groom, /plan, /playwright, /ux, /data
-│       │   ├── skills/             # analysis, board, data-model, epic, git, process-map, simplify
+│       │   ├── skills/             # analysis, board, data-model, epic, git, process-map, security-scan, security-scan-retest, simplify
 │       │   ├── agents/             # docs-writer, cross-repo-impact
 │       │   ├── hooks/              # bash-guard, lint-python, lint-ts, arch-drift-guard
 │       │   ├── reference/          # shared instruction fragments read by modes/skills/agents at runtime
@@ -107,7 +107,7 @@ Each `/command` locks Claude into a distinct headspace. Modes do not bleed into 
 
 Skills are multi-step procedures callable from any mode. Each skill lives in `plugins/pai-orbit/core/skills/<name>/`.
 
-Key skills: `/git`, `/board`, `/analysis`, `/data-model`, `/epic`, `/process-map`, `/simplify`.
+Key skills: `/git`, `/board`, `/analysis`, `/data-model`, `/epic`, `/process-map`, `/security-scan`, `/security-scan-retest`, `/simplify`.
 
 ### Agents
 
@@ -196,7 +196,7 @@ git clone https://github.com/the-psi/pai-orbit
 /plugin install pai-orbit@the-psi
 ```
 
-Marketplace.json points at `plugins/pai-orbit/dist/claude-code/`, which is the committed build output. To rebuild it after editing `core/`, run `bash plugins/pai-orbit/build.sh`.
+Until the first release, `marketplace.json` points at `plugins/pai-orbit/dist/claude-code/` (the committed build output); after that, the release workflow rewrites it to the release zip (`archive` source with url + sha256). Once it points at the zip, `/plugin marketplace add /absolute/path/to/pai-orbit` installs the last released zip, not your checkout, so to try local `core/` edits in Claude Code load the built folder directly (for example `claude --plugin-dir plugins/pai-orbit/dist/claude-code`). To rebuild it after editing `core/`, run `bash plugins/pai-orbit/build.sh`.
 
 Then run `/setup` in your target project to generate all config and scaffold files.
 
@@ -216,7 +216,7 @@ For GitHub Copilot (VS Code), single command from the project root (requires Nod
 npx github:the-psi/pai-orbit init copilot
 ```
 
-Installs 32 invokable prompts, 5 auto-attaching instructions files, and the rule book at `.github/copilot-instructions.md`. Also supports `update copilot` and `migrate copilot`. See [docs/copilot-install-and-usage.md](docs/copilot-install-and-usage.md) for the full walkthrough (Business vs Free tier behaviour, `/setup` in Chat, pre-commit hook templates).
+Installs 34 invokable prompts, 5 auto-attaching instructions files, and the rule book at `.github/copilot-instructions.md`. Also supports `update copilot` and `migrate copilot`. See [docs/copilot-install-and-usage.md](docs/copilot-install-and-usage.md) for the full walkthrough (Business vs Free tier behaviour, `/setup` in Chat, pre-commit hook templates).
 
 ---
 
@@ -254,6 +254,10 @@ To target another tool (e.g., Continue, Aider, Windsurf):
 2. Read from `${CORE_DIR:-../../core}`; write to `${DIST_DIR:-../../dist/<tool>}`.
 3. Emit a `dist/<tool>/README.md` documenting what was lossy.
 4. The top-level `build.sh` discovers it automatically via `adapters/*/build.sh`.
+
+### Adding a File to the Codex Adapter's `dist/`
+
+If a new file shipped in `dist/codex/` can hold project settings, add it to the ownership sets in `plugins/pai-orbit/adapters/codex/install.js` (`KEEP_AND_APPEND`, `CONFLICT_SIDE_FILE`, or `SPLICE_CONFIGURE`) and to the list in `adapters/codex/test/install.test.js`. Otherwise `update codex` overwrites the user's copy. See the ADR `2026-11-24-codex-update-preserve-project-settings`.
 
 ---
 

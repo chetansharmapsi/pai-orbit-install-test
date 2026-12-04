@@ -37,6 +37,8 @@ npx github:the-psi/pai-orbit init copilot
 
 The CLI drops pai-orbit files into the project (`.github/copilot-instructions.md`, `.github/prompts/`, `.github/instructions/`, `.husky/pre-commit.template`, `.pre-commit-config.yaml.template`) — no questions asked. Auto-activates `.husky/pre-commit` if the project has `.git/`.
 
+The files always come from the copy npx already fetched (the bundled `dist/copilot/`), including for a pinned branch, tag or SHA. The CLI also makes one request for the `pai-orbit-copilot.tar.gz` asset of the matching GitHub Release (`v<version>`) on this repo, so GitHub counts the download (installs + updates), which is how pai-orbit tracks downloads per coding agent. The response is discarded: nothing from it is written to disk or installed, and no data from you or your project is sent (GitHub sees the request itself, like any download). The request is waited for at most ~3 s at the end; if it fails or times out the install is unaffected. Set `PAI_ORBIT_OFFLINE=1` to skip the request.
+
 Then `/setup` in Copilot Chat runs the **11-question interview agentically** — Copilot Business reads project files, asks questions, runs shell commands (`glab api`, `gh project field-list`) for live board column discovery, and proposes file edits (`.copilot/pai-orbit-config.md`, `.copilot/team.md`, `AGENTS.md`, `docs/architecture/*.md`) which you accept.
 
 ### Copilot Free
@@ -132,7 +134,7 @@ Re-running the npx install is unnecessary and would only matter if the team lead
 |------|----------|---------|
 | `.copilot/` | pai-orbit | Team metadata (`pai-orbit-config.md`, `team.md`, `settings.json`). Read by the prompts via the Context-discovery directives. |
 | `.github/copilot-instructions.md` | pai-orbit | Always-loaded rule book + Context-discovery + prompt-library pointer. Refreshed on every re-run. |
-| `.github/prompts/*.prompt.md` | pai-orbit | 32 invokable slash commands (16 modes + 7 skills + 7 service-builder agents + 2 named agents: `/docs-writer`, `/cross-repo-impact`). Refreshed on every re-run. |
+| `.github/prompts/*.prompt.md` | pai-orbit | 34 invokable slash commands (16 modes + 9 skills + 7 service-builder agents + 2 named agents: `/docs-writer`, `/cross-repo-impact`). Refreshed on every re-run. |
 | `.github/instructions/*.instructions.md` | pai-orbit | 5 auto-attaching guidance files (`git`, `data-model`, `arch-drift`, `context-discovery`, `decisions`). Refreshed on every re-run. |
 | `.husky/` and `.pre-commit-config.yaml(.template)` | pai-orbit (templates) / user (active files) | Inert templates are owned by pai-orbit and refreshed on re-run. The active `.husky/pre-commit` or `.pre-commit-config.yaml` is **preserved** once installed. |
 | `AGENTS.md` | user (after first scaffold) | Project documentation for Copilot: stack, services, key files, data model, auth. **Same content shape** as Claude Code's `CLAUDE.md` — only the filename differs to match each tool's convention. |
