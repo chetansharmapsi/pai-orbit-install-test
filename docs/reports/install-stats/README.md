@@ -1,6 +1,6 @@
 # pai-orbit install stats
 
-_Updated 2026-12-06 by the `install-stats` workflow. Do not edit by hand._
+_Updated 2026-12-07 by the `install-stats` workflow. Do not edit by hand._
 
 📊 **Dashboard with charts:** https://chetansharmapsi.github.io/pai-orbit-install-test/install-stats/
 
@@ -36,3 +36,9 @@ GitHub doesn't say who cloned, so Cursor installs can't be separated from bots, 
 | 11-22 | 25 | 13 | 0 |
 
 Typical quiet day: ~7 unique machines (median of the last 14 days). Days well above this suggest real installs.
+
+> ⚠️ Clone numbers not updated: GET repos/chetansharmapsi/pai-orbit-install-test/traffic/clones?per=day -> HTTP 401: {
+  "message": "Bad credentials",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "401"
+}
