@@ -6,7 +6,11 @@ name: release-on-version-bump
 #   pai-orbit-codex.tar.gz        ← one count request from npx … init|update codex
 #   pai-orbit-copilot.tar.gz      ← one count request from npx … init|update copilot
 #   pai-orbit-claude-code.zip     ← Claude Code marketplace `archive` source
-# Then points .claude-plugin/marketplace.json at the new zip (url + sha256).
+# Then pushes a chore/marketplace-v<version> branch that points
+# .claude-plugin/marketplace.json at the new zip (url + sha256) and prints a link
+# to open the PR. It never pushes to main and never opens or approves a PR, so
+# main's branch protection stays intact and the workflow needs no PR permission
+# or stored token: a person opens the PR and a second person approves it.
 
 on:
   push:
@@ -23,7 +27,7 @@ concurrency:
 
 jobs:
   release:
-    # workflow_dispatch from another ref must not create releases or push to main.
+    # workflow_dispatch from another ref must not create releases or push marketplace branches.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -152,6 +156,30 @@ jobs:
           git diff --quiet && { echo "marketplace.json already points at v${VERSION}"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/marketplace-v${VERSION}"
+          git checkout -b "$BRANCH"
           git commit -am "chore: point marketplace at v${VERSION} claude-code zip"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Only the bot's own short-lived branch is force-pushed (a rerun
+          # rebuilds it from the latest main); main itself is never pushed to.
+          git push --force origin "HEAD:refs/heads/${BRANCH}"
+
+          # Delete marketplace branches for other versions: they are stale, and
+          # merging one would point Claude Code back at an older zip. Only exact
+          # chore/marketplace-v<x.y.z> names are touched.
+          git ls-remote --heads origin 'chore/marketplace-v*' | awk '{print $2}' | sed 's#^refs/heads/##' \
+            | grep -E '^chore/marketplace-v[0-9]+\.[0-9]+\.[0-9]+$' | grep -vx "$BRANCH" \
+            | while read -r old; do
+                git push origin --delete "$old" || echo "::warning::could not delete stale branch ${old}"
+              done || true
+
+          LINK="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+          echo "::notice title=Open the marketplace PR::Claude Code stays on the previous version until this PR is merged: ${LINK}"
+          {
+            echo "### Action needed: open and merge the marketplace PR"
+            echo ""
+            echo "Release v${VERSION} is published. Claude Code users stay on the previous version until this PR is merged:"
+            echo ""
+            echo "[Open the PR for ${BRANCH}](${LINK})"
+            echo ""
+            echo "It must change only \`.claude-plugin/marketplace.json\`. A second person approves it."
+          } >> "$GITHUB_STEP_SUMMARY"
