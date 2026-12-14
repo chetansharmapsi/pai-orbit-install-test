@@ -16,7 +16,7 @@
       "source": {
         "source": "archive",
         "url": "https://github.com/chetansharmapsi/pai-orbit-install-test/releases/download/v1.16.1/pai-orbit-claude-code.zip",
-        "sha256": "742be7afdebab889162ce441382ae518639a01de2e50db70bce00e83014ec91b"
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
       },
       "category": "development",
       "homepage": "https://github.com/the-psi/pai-orbit"
