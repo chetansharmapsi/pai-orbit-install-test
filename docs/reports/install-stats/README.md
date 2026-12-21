@@ -1,6 +1,6 @@
 # pai-orbit install stats
 
-_Updated 2026-12-20 by the `install-stats` workflow. Do not edit by hand._
+_Updated 2026-12-21 by the `install-stats` workflow. Do not edit by hand._
 
 📊 **Dashboard with charts:** https://chetansharmapsi.github.io/pai-orbit-install-test/install-stats/
 
@@ -10,9 +10,9 @@ Release-asset downloads, counted by GitHub: one per install or update run (a pla
 
 | Agent | Last 7 days | Last 30 days | All time |
 |---|---|---|---|
-| Claude Code | 1 | 4 | 13 |
-| Codex | 1 | 4 | 11 |
-| Copilot | 1 | 4 | 11 |
+| Claude Code | 0 | 4 | 13 |
+| Codex | 0 | 4 | 11 |
+| Copilot | 0 | 4 | 11 |
 
 ## Repo clones (Cursor + team + bots, trend only, not exact)
 
